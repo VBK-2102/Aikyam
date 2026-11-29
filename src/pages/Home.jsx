@@ -15,6 +15,7 @@ import SectionHeading from '../components/SectionHeading';
 import Marquee from '../components/Marquee';
 import ServiceCard from '../components/ServiceCard';
 import ProductCard from '../components/ProductCard';
+import ProjectModal from '../components/ProjectModal';
 import VideoSection from '../components/VideoSection';
 
 import { services } from '../data/services';
@@ -70,6 +71,7 @@ const processSteps = [
 
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState('All Offerings');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     document.title = 'Aikyam Group | Real Estate Solutions That Move You Forward';
@@ -285,11 +287,21 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((product, idx) => (
-              <ProductCard key={product.id} product={product} index={idx} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={idx}
+                onSelect={setSelectedProject}
+              />
             ))}
           </div>
         </div>
       </section>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
 
       {/* SECTION 5: THREE PILLARS */}
       <section className="py-20 sm:py-24">

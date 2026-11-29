@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -12,7 +12,8 @@
   --color-beige-deep: #E2DBD0;
   --color-accent: #C49E4E;
   --color-accent-hover: #A88234;
-  --color-muted: #64615B;
+  --color-accent-text: #8F6B20;
+  --color-muted: #5C5852;
   --color-border: #DCD6CC;
 }
 
@@ -32,11 +33,10 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Custom utility classes for editorial typography & motion */
 .font-display {
   font-family: var(--font-display);
 }
@@ -91,13 +91,12 @@
   }
 }
 
-/* Subtle noise grain overlay for editorial warmth */
+/* Subtle architectural grid texture */
 .bg-grain {
   background-image: radial-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
-/* Hide scrollbar for horizontal galleries while keeping scrollability */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
