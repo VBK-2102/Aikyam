@@ -1,0 +1,16 @@
+export const trustedClients = [
+  'Bajaj Allianz',
+  'Daikin',
+  'Bajaj Finserv',
+  'Bank of Baroda',
+  'BlueStone',
+  'PayU',
+  'OYO',
+  'Realme',
+  'Trident Group',
+  'Landmark Group',
+  'Urban Company',
+  'Josh Talks',
+  'Wingify',
+  'Indian Bank',
+];
