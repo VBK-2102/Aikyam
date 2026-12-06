@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
+  Calendar,
   Sparkles,
   CheckCircle2,
   ShieldCheck,
@@ -22,6 +24,7 @@ import VideoSection from '../components/VideoSection';
 
 import { services } from '../data/services';
 import { products } from '../data/products';
+import { blogPosts } from '../data/blogPosts';
 import { companyInfo, threePillars, testimonials } from '../data/aikyamInfo';
 
 import heroImg from '../assets/images/aikyam/hero.webp';
@@ -305,6 +308,116 @@ export default function Home() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
+
+      {/* HAND PICKED PROJECTS FOR YOU */}
+      <section className="py-20 sm:py-24 bg-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111111]">
+              Hand picked projects for you
+            </h2>
+            <div className="w-12 h-[3px] bg-[#C49E4E] mx-auto mt-3 rounded-full" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {products.slice(0, 3).map((project, idx) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.07 }}
+                onClick={() => setSelectedProject(project)}
+                className="group rounded-2xl overflow-hidden bg-white border border-[#DCD6CC] shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[#EDE8E0]">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 text-center flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-[#8F6B20]">
+                      {project.finishes.slice(0, 2).join(' • ')}
+                    </p>
+                    <h3 className="font-display text-2xl font-bold text-[#111111] mt-1 group-hover:text-[#8F6B20] transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="mt-2 text-xs text-[#5C5852] leading-relaxed">
+                      in {project.location}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#111111]/80">
+                      {project.category}
+                    </p>
+                  </div>
+                  <p className="mt-4 pt-3 border-t border-[#EDE8E0] text-[11px] text-[#5C5852]">
+                    Marketed By: <span className="font-semibold text-[#111111]">Aikyam Group</span>
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NEWLY ADDED BLOGS */}
+      <section className="py-20 sm:py-24 bg-[#EDE8E0]/45 border-t border-[#DCD6CC]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111111]">
+              Newly Added Blogs
+            </h2>
+            <div className="w-12 h-[3px] bg-[#C49E4E] mx-auto mt-3 rounded-full" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {blogPosts.map((post, idx) => (
+              <motion.article
+                key={post.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.07 }}
+                className="group rounded-2xl overflow-hidden bg-white border border-[#DCD6CC] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+              >
+                <Link to={`/blog/${post.slug}`} className="flex flex-col h-full">
+                  <div className="aspect-[16/10] overflow-hidden bg-[#EDE8E0]">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-[#111111] leading-snug group-hover:text-[#8F6B20] transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-[#5C5852] leading-relaxed line-clamp-2">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-3 border-t border-[#EDE8E0] flex items-center gap-2 text-xs text-[#5C5852]">
+                      <Calendar className="w-3.5 h-3.5 text-[#8F6B20]" />
+                      <span>{post.date}</span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Button to="/blog" variant="outline" icon={ArrowRight}>
+              View All Insights
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* SECTION 5: THREE PILLARS */}
       <section className="py-20 sm:py-24">
