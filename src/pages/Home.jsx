@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -9,6 +9,8 @@ import {
   SearchCheck,
   Building2,
   TrendingUp,
+  Play,
+  Pause,
 } from 'lucide-react';
 import Button from '../components/Button';
 import SectionHeading from '../components/SectionHeading';
@@ -23,8 +25,6 @@ import { products } from '../data/products';
 import { companyInfo, threePillars, testimonials } from '../data/aikyamInfo';
 
 import heroImg from '../assets/images/aikyam/hero.webp';
-import emeraldImg from '../assets/images/aikyam/emerald.webp';
-import royalImg from '../assets/images/aikyam/royal.webp';
 
 const marqueePhrases = [
   'LAND PROCUREMENT',
@@ -72,6 +72,21 @@ const processSteps = [
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState('All Offerings');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isHeroPlaying, setIsHeroPlaying] = useState(true);
+  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
+  const heroVideoRef = useRef(null);
+
+  const toggleHeroVideo = () => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play();
+      setIsHeroPlaying(true);
+    } else {
+      video.pause();
+      setIsHeroPlaying(false);
+    }
+  };
 
   useEffect(() => {
     document.title = 'Aikyam Group | Real Estate Solutions That Move You Forward';
@@ -84,141 +99,130 @@ export default function Home() {
 
   return (
     <div className="bg-[#FAF8F5] text-[#111111]">
-      {/* SECTION 1: HERO EXPERIENCE */}
-      <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-grain">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-[#C49E4E]/10 blur-3xl pointer-events-none"
-        />
+      {/* SECTION 1: FULL-BLEED VIDEO HERO EXPERIENCE */}
+      <section className="relative min-h-[92vh] flex items-center pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-[#111111]">
+        {/* Full-Bleed Background Video */}
+        <div className="absolute inset-0 z-0">
+          {!heroVideoFailed ? (
+            <video
+              ref={heroVideoRef}
+              src="/videos/aikyam-hero.webm"
+              poster={heroImg}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onError={() => setHeroVideoFailed(true)}
+              aria-label="Aikyam Group real estate showcase reel"
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <img
+              src={heroImg}
+              alt="Residential landscape associated with Aikyam Group developments"
+              className="w-full h-full object-cover"
+            />
+          )}
+          {/* Editorial Dark Scrim for Text Legibility */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#111111]/88 via-[#111111]/62 to-[#111111]/30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#111111]/75 via-transparent to-[#111111]/35"
+          />
+        </div>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Hero Copy */}
-            <div className="lg:col-span-6 space-y-7 relative z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#EDE8E0] border border-[#DCD6CC] text-xs font-semibold uppercase tracking-[0.18em] text-[#111111]"
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+          <div className="max-w-3xl space-y-7">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F5]"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#C49E4E] animate-pulse" />
+              {companyInfo.tagline}
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-6xl xl:text-[68px] font-extrabold leading-[0.98] tracking-tight text-[#FAF8F5]"
+            >
+              REAL ESTATE SOLUTIONS <br />
+              THAT MOVE YOU <span className="text-[#C49E4E]">FORWARD.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-[#FAF8F5]/82 leading-relaxed max-w-2xl"
+            >
+              {companyInfo.description}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.24 }}
+              className="flex flex-wrap items-center gap-4 pt-1"
+            >
+              <Button to="/contact" size="lg" variant="primary" icon={ArrowRight}>
+                Enquire Now
+              </Button>
+              <Button
+                href="#projects"
+                size="lg"
+                variant="outline"
+                className="!border-white/30 !text-[#FAF8F5] hover:!bg-white/15"
               >
-                <span className="w-2 h-2 rounded-full bg-[#C49E4E] animate-pulse" />
-                {companyInfo.tagline}
-              </motion.div>
+                View Projects
+              </Button>
+            </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-4xl sm:text-6xl xl:text-[64px] font-extrabold leading-[0.98] tracking-tight text-[#111111]"
-              >
-                REAL ESTATE SOLUTIONS <br />
-                THAT MOVE YOU <span className="text-[#C49E4E]">FORWARD.</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base sm:text-lg text-[#64615B] leading-relaxed max-w-xl"
-              >
-                {companyInfo.description}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-4 pt-1"
-              >
-                <Button to="/contact" size="lg" variant="primary" icon={ArrowRight}>
-                  Enquire Now
-                </Button>
-                <Button href="#projects" size="lg" variant="outline">
-                  View Projects
-                </Button>
-              </motion.div>
-
-              {/* Capability Highlights */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.7, delay: 0.34 }}
-                className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[#64615B]"
-              >
-                {[
-                  'Land Procurement',
-                  'Project Development',
-                  'Land Legal Resolution',
-                  'Portfolio Management',
-                ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C49E4E]" />
-                    {item}
-                  </span>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Layered Visual Composition */}
-            <div className="lg:col-span-6 relative">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="relative"
-              >
-                <div className="relative rounded-[2rem] overflow-hidden border border-[#DCD6CC] shadow-2xl aspect-[16/11] bg-[#EDE8E0]">
-                  <img
-                    src={heroImg}
-                    alt="Residential landscape associated with Aikyam Group developments"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#111111]/25 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* Floating Secondary Card - Bottom Left */}
-                <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="hidden sm:block absolute -bottom-6 -left-6 w-48 md:w-56 rounded-2xl overflow-hidden border-2 border-[#FAF8F5] shadow-xl bg-[#FAF8F5]"
-                >
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img
-                      src={emeraldImg}
-                      alt="Aikyam Emerald Grove plotted development"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-3 bg-[#FAF8F5]">
-                    <p className="font-display text-xs font-bold text-[#111111]">
-                      Aikyam Emerald Grove
-                    </p>
-                    <p className="text-[11px] text-[#64615B]">Kanakapura Main Rd, Bengaluru</p>
-                  </div>
-                </motion.div>
-
-                {/* Floating Badge - Top Right */}
-                <motion.div
-                  animate={{ y: [0, 7, 0] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                  className="hidden sm:flex items-center gap-3 absolute -top-5 -right-3 md:-right-5 px-4 py-3 rounded-2xl bg-[#111111] text-[#FAF8F5] shadow-xl border border-white/10"
-                >
-                  <div className="w-9 h-9 rounded-xl overflow-hidden shrink-0">
-                    <img
-                      src={royalImg}
-                      alt="Aikyam Royal Residence"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-display text-xs font-bold">Aikyam Royal Residence</p>
-                    <p className="text-[11px] text-white/65">JP Nagar 9th Phase • BDA Approved</p>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
+            {/* Capability Highlights */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.34 }}
+              className="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[#FAF8F5]/80"
+            >
+              {[
+                'Land Procurement',
+                'Project Development',
+                'Land Legal Resolution',
+                'Portfolio Management',
+              ].map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C49E4E]" />
+                  {item}
+                </span>
+              ))}
+            </motion.div>
           </div>
         </div>
+
+        {/* Subtle Video Playback Control */}
+        {!heroVideoFailed && (
+          <button
+            type="button"
+            onClick={toggleHeroVideo}
+            aria-label={isHeroPlaying ? 'Pause hero video' : 'Play hero video'}
+            className="absolute bottom-6 right-6 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#111111]/65 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#111111]/90 transition-colors cursor-pointer"
+          >
+            {isHeroPlaying ? (
+              <Pause className="w-3 h-3 text-[#C49E4E]" />
+            ) : (
+              <Play className="w-3 h-3 text-[#C49E4E]" />
+            )}
+            <span>{isHeroPlaying ? 'Pause Reel' : 'Play Reel'}</span>
+          </button>
+        )}
       </section>
 
       {/* SECTION 2: ANIMATED MARQUEE */}

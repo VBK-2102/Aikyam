@@ -36,7 +36,7 @@ export default function Navbar() {
   const headerBg =
     scrolled || !isHome || mobileOpen
       ? 'bg-[#FAF8F5]/92 backdrop-blur-md border-b border-[#DCD6CC] py-3.5 shadow-xs'
-      : 'bg-transparent border-b border-transparent py-5';
+      : 'bg-[#FAF8F5]/88 backdrop-blur-md border-b border-[#DCD6CC]/60 py-4';
 
   return (
     <>
