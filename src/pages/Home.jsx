@@ -106,7 +106,7 @@ export default function Home() {
           {!heroVideoFailed ? (
             <video
               ref={heroVideoRef}
-              src="/videos/aikyam-hero.webm"
+              src="/videos/video.mp4"
               poster={heroImg}
               autoPlay
               loop
@@ -276,11 +276,10 @@ export default function Home() {
                     key={filter.label}
                     type="button"
                     onClick={() => setActiveFilter(filter.label)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                      active
+                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${active
                         ? 'bg-[#111111] text-[#FAF8F5] shadow-sm'
                         : 'bg-[#FAF8F5] text-[#64615B] border border-[#DCD6CC] hover:border-[#111111] hover:text-[#111111]'
-                    }`}
+                      }`}
                   >
                     {filter.label}
                   </button>
